@@ -1,0 +1,580 @@
+If else:
+IF *condition* 
+   THEN
+     *code*
+   ELSE 
+     *code*
+ENDIF      
+
+
+Case statement: // only used for constant options
+CASE OF (*variable name here*)
+   *option1*: *what u need to do when this option is input*
+   *option2*: *what u need to do when this option is input*
+   *option3*: *what u need to do when this option is input*
+   *option4*: *what u need to do when this option is input*
+      OTHERWISE
+        *what u need to do when none of the above options are selected*
+ENDCASE 
+
+Q: A user needs to select options from the menu. IF he inputs 1 he selected breakfast. If he inputs 2, he chose lunch. If he chose 3, then he means dinner. Any other input is invalid
+
+INPUT c
+IF c = 1 
+  THEN 
+    OUTPUT "You chose breakfast"
+
+  ELSE 
+    IF c = 2
+      THEN
+         OUTPUT "You chose lunch"
+      ELSE
+         IF c = 3
+           THEN 
+             OUTPUT "You chose dinner"
+           ELSE 
+             OUTPUT "Invalid choice"
+         ENDIF
+    ENDIF           
+ENDIF               
+
+
+INPUT c
+CASE OF c
+   1: OUTPUT "breakfast"
+   2: OUTPUT "lunch"
+   3: OUTPUT "dinner"
+     OTHERWISE
+       OUTPUT "Invalid choice"
+ENDCASE
+
+
+For loop:
+FOR *Counter variable name here* -> *starting count* TO *Ending count*
+    *what u want to do in loop*
+NEXT *Counter variable name here*
+
+While loop:
+WHILE *Condition here (must be true for loop to work)* DO 
+    *what u want to do in loop*
+ENDWHILE
+
+Repeat until loop:
+REPEAT    
+    *what u want to do in loop*
+UNTIL *Condition here (loop ends when this conditon is true)* 
+
+1D Arrays:
+DECLARE *array name* : ARRAY[*starting index(1)* : *max index*] OF *DATATYPE*
+
+DECLARE Marks : ARRAY[1 : 10] OF INTEGER
+Marks[1] <- 10
+Marks[2] <- 10
+Marks[3] <- 10
+Marks[4] <- 10
+Marks[5] <- 10
+Marks[6] <- 10
+Marks[7] <- 10
+Marks[8] <- 10
+Marks[9] <- 10
+Marks[10] <- 10
+OUTPUT Marks[5] // outputs 10
+INPUT Marks[1]
+
+How to access each element of array
+FOR i <- 1 TO 10
+   OUTPUT "Enter marks for student number ", i
+   INPUT Marks[i]
+NEXT i
+
+How to output each element of array
+FOR count <- 1 TO 10
+   OUTPUT "Value at index ", i, " is ", Marks[i]
+NEXT count 
+
+
+
+//// start
+functions and procedures:
+- functions return a Value
+- procedures do not return a value
+- local variable: a variable that is limited to a function's scope
+- global variable: a variable that can be used anywhere once declare in main code
+Parameters are of 2 types:
+1) by reference : original variable is passed and also modified 
+1) by value : only value of the variable is passed and no changes are done to the original variable
+
+FUNCTION *Name*(*parameter1 : datatype*, *parameter 2 : datatype*) RETURNS INTEGER
+    *code*
+ENDFUNCTION    
+
+Q) write a function that takes two numbers and returns their sum
+
+FUNCTION sum(num1 : INTEGER, num2 : INTEGER) RETURNS INTEGER
+   RETURN num1 + num2
+ENDFUNCTION
+
+DECLARE x, y, z : INTEGER
+x <- 7
+y <- 11
+z <- sum(x, y)
+
+Q) write a function that takes three parameters num1, num2, and num3 and saves the product of two nums in num3(num3 must be passed by reference) and also returns num3
+
+FUNCTION prod(num1 : INTEGER, num2 : INTEGER, BYREF num3 : INTEGER) RETURNS INTEGER
+   num3 <- num1 * num2
+   RETURN num3
+ENDFUNCTION   
+
+DECLARE x, y, z : INTEGER
+x <- 3
+y <- 4
+prod(x, y, z)
+OUTPUT z
+
+
+
+DECLARE x : INTEGER // global variable
+
+FUNCTION SumOfDigits(BY VAL num : INTEGER) RETURNS INTEGER
+      DECLARE total : INTEGER // local variable
+      x <- 10
+      total <- 0
+      WHILE (num <> 0) DO 
+          total <- total + num MOD 10
+          num <- INT(num / 10)
+      ENDWHILE
+      RETURN total
+ENDFUNCTION
+
+DECLARE sod : INTEGER
+DECLARE num : INTEGER
+DECLARE i : INTEGER
+total <- 10 // error as total is a local variable in function
+FOR i <- 1 TO 10
+   OUTPUT "Enter number: "
+   INPUT num
+   sod <- SumOfDigits(num)
+   OUTPUT "Sum of digits for this number: ", sod
+NEXT i   
+
+Q: make a function that takes 3 numbers as parameters and returns the largest one.
+
+procedures:
+just like functions they are modules of prewritten code but do not return a value.
+
+PROCEDURE *name*(*give parameters(optional)*)
+   *code*
+ENDPROCEDURE   
+
+PROCEDURE greeting
+   OUTPUT "Hello world"
+ENDPROCEDURE
+
+
+Arrays:
+
+
+
+
+2D Arrays:
+Arrays inside an array
+
+Declaring a 2D array:
+DECLARE *array name* : ARRAY[*lowerbound of big array*:*upperbound of big array*, *lowerbound of inner array*:*upperbound of inner array*] OF REAL
+
+
+DECLARE temp : ARRAY[0:9, 0:2] OF REAL
+
+
+Traversal in 2D arrays:
+- traversing a 2D array is done using nested loops
+- outer loop for big/outer array or rows
+- inner loop for inner array or columns
+
+FOR i <- 1 TO 7
+  FOR j <- 1 TO 3
+    OUTPUT temp[i, j] // access
+  NEXT
+NEXT  
+
+Practice problems:
+Q1) find highest in the 2D array given above
+Q2) find highest in the 2D array given above for each day
+Q3) find average temperature 
+Q4) find average temperature for each day
+Q5) implement a bubble sort on each of the inner arrays
+
+Record Datatype:
+Student -> name, ID, dateOfBirth
+
+TYPE Student
+   DECLARE name : STRING
+   DECLARE ID : INTEGER
+   DECLARE dateOfBirth : DATE
+ENDTYPE
+
+DECLARE str : STRING
+DECLARE student1, student2 : Student
+student1.name <- "Hasnain"
+student1.ID <- 123
+student1.dateOfBirth <- 12/12/2005
+
+INPUT student2.dateOfBirth
+OUTPUT student2.dateOfBirth
+
+
+Filing:
+To store data permanently
+
+Opening and closing a file:
+File modes:
+1) READ -> reading data from file
+2) WRITE -> creating a file (file does not exist) or overwrite(file already exist) and Writing
+3) APPEND -> write from the end of already existing file 
+
+fileName <- "names.txt"
+OPENFILE fileName FOR *READ/WRITE/APPEND*
+   *all work done*
+CLOSEFILE fileName
+
+Reading a line from file:
+- one line at a time
+DECLARE line : STRING
+OPENFILE "names.txt" FOR READ
+READFILE fileName, line
+CLOSEFILE "names.txt"
+OUTPUT line // outputs math 
+
+
+Writing a line to file:
+
+DECLARE line : STRING
+OUTPUT "Enter line to be written in file: "
+INPUT line
+OPENFILE "names.txt" FOR WRITE
+WRITEFILE fileName, line
+CLOSEFILE "names.txt"
+
+
+Appending to a file:
+INPUT line
+OPENFILE "names.txt" FOR APPEND
+WRITEFILE fileName, line
+CLOSEFILE "names.txt"
+
+
+Looping through a file:
+- FOR loop only when lines are known
+- while loop with eof function given in insert
+
+OPENFILE "countries.txt" FOR READ
+WHILE NOT EOF("countries.txt") DO
+     READFILE "countries.txt", line
+     OUTPUT line
+ENDWHILE
+CLOSEFILE "countries.txt"     
+
+Q1) create a file named countries.txt and take user from input their country and write it to file.
+
+DECLARE file, line, country : STRING
+file <- "countries.txt"
+OPENFILE file FOR WRITE 
+OUTPUT "Enter your country: "
+INPUT country
+WRITEFILE file, country
+CLOSEFILE
+
+Q2) open the same file again and read first line and output it
+
+DECLARE line : STRING
+OPENFILE "countries.txt" FOR READ
+WHILE NOT EOF("countries.txt") DO
+   READFILE "countries.txt", line
+   OUTPUT line
+ENDWHILE
+CLOSEFILE "countries.txt"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// assuming there are 4 lines
+DECLARE line : STRING
+OPENFILE "countries.txt" FOR READ
+FOR i <- 1 TO 4
+    READFILE "countries.txt", line
+    OUTPUT line
+NEXT    
+CLOSEFILE "countries.txt"
+
+Q)
+a function login takes username and password as parameters
+A file contains usernames and passwords
+in the format <username(6 characters)><password>
+check if both are valid using the file login.txt
+and return true if login was successful
+
+
+
+
+
+
+
+
+
+
+FUNCTION login (username:STRING,password:STRING)RETURNS BOOLEAN
+DECLARE line,password1,username1:STRING
+OPENFILE "login.txt"FOR READ
+WHILE NOT EOF("login.txt")DO
+      username1<-MID(line,1,6)
+      password1<-MID(line,7,length(line) 
+      IF username=username1 THEN
+             IF password=password1THEN
+                  RETURN TRUE
+             ELSE 
+                  RETURN FALSE
+             ENDIF 
+      ENDIF      
+ENDWHILE
+CLOSEFILE "login.txt'
+RETURN FALSE
+ENDFUNCTION
+
+
+
+
+Q) write a function to calculate the sum of digits of a number and return the sum
+
+
+                   
+
+
+
+
+
+
+
+
+
+
+
+
+DECLARE line : STRING
+OPENFILE "names.txt" FOR READ
+WHILE NOT EOF("names.txt") DO
+   READFILE "names.txt", line
+   OUTPUT line
+ENDWHILE
+CLOSEFILE "names.txt"
+
+DECLARE total : INTEGER
+DECLARE line : STRING
+OPENFILE "nums.txt" FOR READ
+WHILE NOT EOF("nums.txt") DO
+  READFILE "nums.txt", line
+  total <- total + STR_TO_NUM(line)
+ENDWHILE
+OUTPUT "Total is ", total 
+
+
+
+Q) count how many ages are above 18 in the ages.txt file
+
+DECLARE age : INTEGER
+DECLARE line : STRING
+count<-0
+OPENFILE "ages.txt"FOR READ
+WHILE NOT EOF("ages.txt")DO  
+      READFILE ("ages.txt"),line  
+      age<-STR_TO_NUM("line") 
+      IF age > 18 THEN
+          count<-count+1
+      ENDIF
+ENDWHILE
+CLOSEFILE "ages.txt"
+OUTPUT "the ages greater than 18 is",age
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+PROCEDURE LastLines(file : STRING)
+   DECLARE linex, liney, linez : STRING
+   OPENFILE file FOR READ
+   WHILE NOT EOF(file) DO
+      READLINE file, linex 
+      READLINE file, liney 
+      READLINE file, linez
+   ENDWHILE
+   OUTPUT linex    
+   OUTPUT liney    
+   OUTPUT linez    
+ENDPROCEDURE
+
+
+
+PROCEDURE AddItem(newline : STRING)
+   DECLARE line : STRING
+   OPENFILE "Stock.txt" FOR READ
+   OPENFILE "NewStock.txt" FOR WRITE
+   WHILE NOT EOF("Stock.txt") DO
+      READFILE "Stock.txt", line
+      IF INT(LEFT(line, 4)) < INT(LEFT(newline, 4))
+         THEN 
+           WRITEFILE "NewStock.txt", line
+         ELSE
+           BREAK  
+      ENDIF
+   ENDWHILE
+   WRITEFILE "NewStock.txt", newline
+   WRITEFILE "NewStock.txt", line
+
+   WHILE NOT EOF("Stock.txt") DO
+      READFILE "Stock.txt", line
+      WRITEFILE "NewStock.txt", line
+   ENDWHILE   
+ENDPROCEDURE
+
+
+
+
+Bubble sort:
+
+- inefficient (do not write this version)
+lb <- 1
+ub <- 5
+FOR i <- 1 TO 4
+    swap <- FALSE
+    FOR j <- 1 TO ub - 1
+        IF arr[j] > arr[j + 1]
+          THEN
+            swap <- TRUE
+            temp <- arr[j]
+            arr[j] <- arr[j + 1]
+            arr[j + 1] <- temp
+        ENDIF
+    NEXT j
+    IF swap = FALSE 
+       THEN
+         BREAK
+    ENDIF     
+    ub <- ub - 1
+NEXT i     
+
+
+
+
+
+Efficient bubble sort:
+lb <- 1
+ub <- n
+swap <- TRUE // this swap is true just to make the below while loop run 
+WHILE (swap = TRUE) AND (ub > 1) DO 
+    swap <- FALSE
+    FOR i <- 1 TO ub - 1
+        IF arr[j] > arr[j + 1]
+           THEN
+             temp <- arr[j]
+             arr[j] <- arr[j + 1]
+             arr[j + 1] <- temp
+             swap <- TRUE
+           ENDIF
+    NEXT i 
+    ub <- ub - 1
+ENDWHILE           
+
+
+loyalty[i, 1] -> customer # i customer id
+loyalty[i, 2] -> customer # i loyalty point
+
+lb <- 1
+ub <- n
+swap <- TRUE // this swap is true just to make the below while loop run 
+WHILE (swap = TRUE) AND (ub > 1) DO 
+    swap <- FALSE
+    FOR i <- 1 TO ub - 1
+        IF loyalty[j, 2] > loyalty[j + 1, 2]
+           THEN
+             tempid <- arr[j, 1]
+             temppts <- arr[j, 2]
+             arr[j, 1] <- arr[j + 1, 1]
+             arr[j, 2] <- arr[j + 1, 2]
+             arr[j + 1, 1] <- tempid
+             arr[j + 1, 2] <- temppts
+             swap <- TRUE
+           ENDIF
+    NEXT i 
+    ub <- ub - 1
+ENDWHILE  
+
+
+ADTs:
+Abstract data types: collection of data + operations on that data
+eg: array -> data + operations (insert, deletion, update, traversal)
+arr[10] <- 15
+arr[10] <- -1
+arr[10] <- 25
+FOR i <- 1 TO 15
+   OUTPUT arr[i]
+NEXT i   
+
+
+Data structures / ADTs:
+- arrays
+- linkedlist 
+- stack
+- queue
+
+Array vs Linked list:
+ 1 2 3 4 5
+|1|2|3|4|45| array
+fixed size
+arr[4] random access
+
+Linked list: nodes 
+
+Node definition: (not in AS only useful in a2)
+TYPE Node 
+  DECLARE data : INTEGER
+  DECLARE ptr : POINTER TO NEXT NODE
+ENDTYPE
+
+DECLARE n1 : Node
+n1.data <- 51
+n1.ptr <- null
+
+// linked list
+
+
+Stack:
+
+
+
+
+
+
+
+
+
+

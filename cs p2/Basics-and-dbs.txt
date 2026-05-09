@@ -1,0 +1,869 @@
+Data types:
+    INTEGER -> whole numbers eg 27, -67, 0
+    REAL -> decimal number eg 2.3, -5.76, 0.44
+    CHAR -> single character eg 'A', ' ', '@'
+    STRING -> series of alphanumeric characters eg "Full name", "Hello" 
+    BOOLEAN -> TRUE / FALSE 
+    DATE -> '24-04-2012'
+
+
+Data identifier table:
+    Variable -> datatype -> purpose
+    2age, _age, age@ wrong
+    age -> INTEGER -> stores age
+    name -> STRING -> stores name
+    projectCompleted -> BOOLEAN -> stores if project is completed or not
+
+Constants:
+    CONSTANT pi <- 3.14
+
+
+Variable declarations: (case sensitive)
+    DECLARE <variablename> : <Datatype>
+
+    DECLARE Age : INTEGER
+    DECLARE name1, name2 : STRING
+
+Assignment:
+    Age <- 20
+    name1 <- "" 
+
+Mathematical operators:
+ + add
+ - subtract
+ * multiplication
+ / division
+ ^ power
+ MOD returns remainder
+ DIV integer part of division 
+ () grouping
+
+ x <- 5
+ y <- 2
+ z <- x ^ y
+
+ DECLARE r, area : REAL
+ CONSTANT pi <- 3.14
+ r <- 10.0
+ area <- pi * (r ^ 2)
+
+ User input and output:
+    INPUT <variable>
+    OUTPUT "<message>", <variable>
+
+    Prompts:
+    show a message before taking an input
+    OUTPUT "Enter age: "
+    INPUT age
+
+
+DECLARE a1, a2, a3 : REAL
+OUTPUT "Enter angle 1: "
+INPUT a1
+OUTPUT "Enter angle 2: "
+INPUT a2
+a3 <- 180 - a1 - a2
+OUTPUT "Third angle is ", a3
+
+
+Conditional operators:
+    > greater than
+    < lesser than
+    >= greater than or equal
+    <= lesser than or equal
+    <> not equal
+    = equals
+
+Conditions -> returns either TRUE or FALSE 
+DECLARE x, y : INTEGER
+x <- 2
+y <- 7
+OUTPUT x > y // outputs either true or false
+
+Conditional statements / control structures / selection:
+    Doing some work when a certain conditon is met
+    1) IF ELSE statements (range / options / nested conditions)
+    2) CASE statements (constant options)
+
+IF ELSE statements:
+  Syntax:
+     IF <condition>
+        THEN
+            <code if condition true>
+        ELSE
+            <code if condition false>
+     ENDIF
+
+Q) input age if age is greater than 15, output that access is granted otherwise output that it is not granted
+
+Nested if else:
+   IF <condition>
+    THEN 
+        IF mem = 
+            THEN
+               bill <- bill - ((10/100) * bill )
+        ENDIF
+    ELSE 
+        IF <>
+            THEN
+        ENDIF 
+   ENDIF
+
+   IF <condition>
+    THEN
+
+   ENDIF                     
+
+Q) Take input bill and membership 
+    - bronze members recieve 10% discount
+    - silver members recieve 30% discount
+    - gold members recieve 40%
+    - non members recieve 5%
+   Calculate the final bill and output their final bill along with what membership they ha with a suitable message
+
+Q) Grade calculator
+    Marks between
+    - 100 and 80 (inclusive) -> A Grade
+    - 79 and 55 (inclusive) -> B Grade
+    - 54 and 45 (inclusive) -> C Grade
+    - below 45 (inclusive) -> U Grade
+    if abnormal data is used, output a suitable message else output the grade with a valid message
+
+Case statements: for comparing constant values(options)
+    Syntax:
+    CASE OF <variablename>
+        <option 1>: <code if option 1>
+                    <line 2>
+                    <>
+        <option 2>: <code if option 2>
+        <option 3>: <code if option 3>
+          OTHERWISE
+            <code>
+    ENDCASE        
+
+OUTPUT "Enter membership and bill: "
+INPUT mem, bill
+CASE OF mem
+    "bronze" : bill <- bill - (0.1 * bill)
+               OUTPUT "You have bronze membership."
+    "silver" : bill <- bill - (0.3 * bill)
+    "gold" : bill <- bill - (0.4 * bill)
+        OTHERWISE
+            bill <- bill - 0.05 * bill
+ENDCASE            
+
+
+Q)Criteria for grades
+Course:
+- science 
+    Marks between
+    - 100 and 80 (inclusive) -> A Grade
+    - 79 and 55 (inclusive) -> B Grade
+    - 54 and 45 (inclusive) -> C Grade
+    - below 45 (inclusive) -> U Grade
+- commerce
+    Marks between
+    - 100 and 90 (inclusive) -> A Grade
+    - 89 and 65 (inclusive) -> B Grade
+    - 64 and 45 (inclusive) -> C Grade
+    - below 45 (inclusive) -> U Grade    
+- if any other Course
+    - above 70 or 70 -> pass
+    - below 70 -> failed    
+Finally output the grade and course name with a suitable message
+
+
+OUTPUT "Enter course and marks: "
+INPUT c, mks
+CASE OF c
+    "Science" : IF mks >= 80 AND mks <= 100
+                    THEN
+                        Grade <- 'A'
+                    ELSE 
+                        IF mks >= 
+                            
+    "Commerce" : IF mks >= 80 AND mks <= 100
+                    THEN
+                        Grade <- 'A'
+                    ELSE 
+                        IF mks >= 
+
+        OTHERWISE
+            IF mks >= 70
+              THEN
+                Grade <- 'P'
+              ELSE    
+                Grade <- 'F'
+            ENDIF
+ENDCASE
+
+
+Loops:
+1) FOR Loops -> counter controlled (number of iterations known)
+Conditional loops:
+2) While Loops -> condition first then code (pre conditional loop)
+3) Repeat Loops -> runs atleast first then checks condition (post conditonal loop)
+
+FOR Loops:
+   Syntax:
+   - counter variable -> variable specifically used for counting 
+   - auto increment
+    DECLARE <counter variable> : INTEGER
+    FOR <counter variable> <- <lower limit> TO <upper limit>
+        <code>
+    NEXT <counter variable>
+
+    eg:
+    DECLARE i : INTEGER
+    FOR i <- 1 TO 40 <optional: step  default <- 1>
+        OUTPUT "Hello world"
+    NEXT   
+
+Q) class contains 35 students 
+every student has different course
+All courses have different grading criteria         
+Course:
+- science 
+    Marks between
+    - 100 and 80 (inclusive) -> A Grade
+    - 79 and 55 (inclusive) -> B Grade
+    - 54 and 45 (inclusive) -> C Grade
+    - below 45 (inclusive) -> U Grade
+- commerce
+    Marks between
+    - 100 and 90 (inclusive) -> A Grade
+    - 89 and 65 (inclusive) -> B Grade
+    - 64 and 45 (inclusive) -> C Grade
+    - below 45 (inclusive) -> U Grade    
+- if any other Course
+    - above 70 or 70 -> pass
+    - below 70 -> failed    
+For each student, output their grade and course with a suitable message    
+
+Q) there are 50 students in class
+Take input their name and output it with Hello
+
+DECLARE x : INTEGER
+DECLARE name : STRING
+
+FOR x <- 1 TO 50
+    OUPUT "Enter your name: "
+    INPUT name
+    OUTPUT "Hello, ", name
+NEXT x   
+
+
+For loop:
+- counting
+- total and avg 
+- highest and lowest
+- arrays
+
+
+counting:
+- count even and odd numbers (10 numbers will be given by user)
+
+
+ecount <- 0
+ocount <- 0
+FOR i <- 1 TO 10
+    OUTPUT "Enter a number: "
+    INPUT num
+    IF num MOD 2 = 0
+        THEN
+            ecount <- ecount + 1
+        ELSE
+            ocount <- ocount + 1  
+    ENDIF
+NEXT i
+OUTPUT "Even count: ", ecount              
+OUTPUT "Odd count: ", ocount
+
+Totalling and average:
+
+
+total <- 0
+avg <- 0
+FOR i <- 1 TO 10
+    OUTPUT "Enter a number: "
+    INPUT num
+    total <- total + num
+NEXT i
+avg <- total / 10
+OUTPUT ""
+
+
+min/max:
+OUTPUT "Enter number: "
+INPUT num
+min <- num
+max <- num
+FOR i <- 1 TO 9
+    OUTPUT "Enter number: "
+    INPUT num
+    IF num < min
+        THEN
+            min <- num
+    ENDIF        
+    IF num > max
+        THEN
+            max <- num
+    ENDIF        
+NEXT i
+    
+Q) take 100 inputs, count all the ones that are above 80 and even
+total, avg and find the highest of these values and minimum
+
+
+Break/Continue statements:
+- break -> exits loop
+- continue -> continues with next iteration
+
+FOR i <- 1 to 9
+    IF i = 4
+     THEN
+        BREAK // exits loop when i is 4
+    ENDIF 
+    OUTPUT i 
+NEXT i      
+
+FOR i <- 1 to 9
+    IF i = 4 OR i = 7
+     THEN
+        CONTINUE // skips current iteration when i is 4
+    ENDIF 
+    OUTPUT i 
+NEXT i      
+
+Q) print counter in a loop that runs 200 times, but only print even ones
+using step
+
+FOR i <- 0 to 199 STEP 2
+    OUTPUT i
+NEXT
+
+Nested loops:
+loop inside a loop
+FOR i <- 1 TO 10
+    FOR j <- 1 TO 10
+       OUTPUT i, " * ", j " = ", i * j
+    NEXT 
+NEXT       
+
+
+Conditional Loops:
+while loops:
+  Syntax:
+  WHILE <condition> DO    // while the condition is true the loop runs
+        <code>
+  ENDWHILE  
+
+eg: keep taking inputs until -1 is input
+num <- 0
+WHILE num <> -1 DO
+    INPUT num
+ENDWHILE    
+
+
+INPUT pass
+INPUT cp
+WHILE pass <> cp DO
+    INPUT pass
+    INPUT cp
+ENDWHILE    
+    
+
+
+
+Q) take a password and a confirm password, if they are not same, keep taking both the passwords as input again (verification)
+
+Repeat Until loop:
+    Syntax:
+        REPEAT
+            <code>
+        UNTIL <condition> // repeat until loop stops when this condition becomes true    
+
+REPEAT
+    OUTPUT "Enter password: "
+    INPUT password
+    OUTPUT "Confirm password: "
+    INPUT cp
+UNTIL password = cp
+
+
+
+i <- 1
+total <- 0
+ecount <- 0
+WHILE i <= 500 AND i >= 1 DO
+    INPUT num
+    total <- total + num
+    IF num MOD 2 = 0
+        THEN
+            ecount <- ecount + 1
+    ENDIF
+    i <- i + 1
+ENDWHILE            
+
+
+
+
+2D array:
+declaration:
+    DECLARE Marks : ARRAY[1 : 6, 1 : 3] OF INTEGER
+
+
+
+FOR i <- 1 TO 3
+    OUTPUT Marks[1, i]
+NEXT i    
+
+
+
+
+
+
+
+
+OUTPUT Marks[1, 2]
+
+traversal:
+FOR i <- 1 TO 6
+   total <- 0
+   FOR j <- 1 TO 3
+      total <- total + Marks[i, j]
+   NEXT j
+   OUTPUT "Total for student ", i, " is ", total
+NEXT i      
+      
+
+
+Q) whats the average of test 3 in this class
+
+
+
+total <- 0
+avg <- 0
+FOR i <- 1 TO 6
+   total <- total + Marks[i, 3]
+NEXT i  
+avg <- total / 6
+
+
+
+
+
+
+Q) Ali wants to store temperature for a week
+temperature of 5 times of each day needs to be stored.
+i) take input of all temperatures from Ali
+2) calculate average temperature for each day
+3) calculate average temperature for whole week
+4) calculate max temperature for whole week
+
+
+weeklytotal <- 0
+FOR i <- 1 TO 7
+   total <- 0
+   FOR j <- 1 TO 5
+     OUTPUT "Enter temperature of day ", i, " # ", j
+     INPUT temp[i, j]
+     total <- total + temp[i, j]
+     weeklytotal <- weeklytotal + temp[i, j]
+   NEXT j
+   avg <- total / 5
+   OUTPUT "average for day ", i, " is ", avg
+NEXT i     
+
+
+
+
+PROCEDURE Randlist()
+    DECLARE x, i : INTEGER // local variables 
+    x <- INT(RAND(10))
+    OUTPUT x
+    FOR i <- 1 TO 24
+        x <- INT(RAND(10)) + 1 + x 
+        OUTPUT x
+    NEXT i     
+ENDPROCEDURE
+
+
+
+
+
+
+Modular code:
+- Functions: returns a value
+- Procedures: do not return a value
+
+FUNCTION <name>(<param1> : <datatype>, <param2> : <datatype>) RETURNS <datatype>
+   <code>
+   RETURN <return value> // function always stops after returning a value
+ENDFUNCTION
+
+PROCEDURE <name>(<param1> : <datatype>) 
+    <code>
+ENDPROCEDURE
+
+
+
+local variables vs global variables:
+- local variables: limited to function's scope or only used in a function
+- global variables: variables of main program, can be used everywhere once defined 
+
+
+DECLARE gv : INTEGER
+gv <- 10
+
+FUNCTION greet() RETURNS STRING
+    OUTPUT gv // can be accessed 
+    DECLARE x : INTEGER // local variable
+    x <- 11
+    RETURN "hello"
+ENDFUNCTION    
+
+OUTPUT gv 
+
+
+
+
+by value vs by reference:
+by value: variable copy pass
+by reference: whole variable passed
+
+
+
+
+PROCEDURE Increment(BY REF x : INTEGER)
+    x <- x + 1
+ENDPROCEDURE
+
+
+PROCEDURE Increment(BY VAL x : INTEGER, BY REF y : INTEGER)
+    x <- x + 1
+ENDPROCEDURE
+
+num <- 10
+Increment(num)
+OUTPUT num // 11
+
+Linear Search
+- search an array for a value element by element
+
+DECLARE foundidx, i, n, target : INTEGER
+foundidx <- -1 // foundidx stores index of value
+n <- 10 // array size
+OUTPUT "Enter value you need to find: "
+INPUT target
+FOR i <- 1 TO n
+    IF arr[i] = target
+       THEN
+            foundidx <- i
+            BREAK
+    ENDIF
+NEXT i
+IF foundidx = -1
+  THEN 
+    OUTPUT "Value not found in array"
+ELSE
+    OUTPUT "Value found at index: ", foundidx
+ENDIF    
+        
+   
+
+FUNCTION LinearSearch(arr : ARRAY OF INTEGER, n : INTEGER, target : INTEGER) RETURN INTEGER
+    
+    FOR i <- 1 TO n
+        IF arr[i] = target
+            THEN
+                RETURN i
+        ENDIF
+    NEXT i 
+    RETURN -1
+ENDFUNCTION        
+
+
+
+Bubble sort:
+
+- inefficient (do not write this version)
+lb <- 1
+ub <- 5
+FOR i <- 1 TO 4
+    swap <- FALSE
+    FOR j <- 1 TO ub - 1
+        IF arr[j] > arr[j + 1]
+          THEN
+            swap <- TRUE
+            temp <- arr[j]
+            arr[j] <- arr[j + 1]
+            arr[j + 1] <- temp
+        ENDIF
+    NEXT j
+    IF swap = FALSE 
+       THEN
+         BREAK
+    ENDIF     
+    ub <- ub - 1
+NEXT i     
+
+
+
+
+
+Efficient bubble sort:
+lb <- 1
+ub <- n
+swap <- TRUE // this swap is true just to make the below while loop run 
+WHILE (swap = TRUE) AND (ub > 1) DO 
+    swap <- FALSE
+    FOR i <- 1 TO ub - 1
+        IF arr[j] > arr[j + 1]
+           THEN
+             temp <- arr[j]
+             arr[j] <- arr[j + 1]
+             arr[j + 1] <- temp
+             swap <- TRUE
+           ENDIF
+    NEXT i 
+    ub <- ub - 1
+ENDWHILE           
+
+
+loyalty[i, 1] -> customer # i customer id
+loyalty[i, 2] -> customer # i loyalty point
+
+lb <- 1
+ub <- n
+swap <- TRUE // this swap is true just to make the below while loop run 
+WHILE (swap = TRUE) AND (ub > 1) DO 
+    swap <- FALSE
+    FOR i <- 1 TO ub - 1
+        IF loyalty[j, 2] > loyalty[j + 1, 2]
+           THEN
+             tempid <- arr[j, 1]
+             temppts <- arr[j, 2]
+             arr[j, 1] <- arr[j + 1, 1]
+             arr[j, 2] <- arr[j + 1, 2]
+             arr[j + 1, 1] <- tempid
+             arr[j + 1, 2] <- temppts
+             swap <- TRUE
+           ENDIF
+    NEXT i 
+    ub <- ub - 1
+ENDWHILE  
+
+
+
+
+
+
+
+
+
+Filing:
+to store data permanently
+
+3 modes to open files in:
+1) read
+2) write (create and write)
+3) append (write from end in an existing file)
+
+- open and close file
+- all lines are stored in string
+
+file <- "Students.txt"
+OPENFILE file FOR <mode>
+// all work done in between
+CLOSEFILE file
+
+
+Reading from a file:
+DECLARE line, file : STRING
+file <- "Students.txt"
+OPENFILE file FOR READ
+WHILE NOT EOF(file) DO
+    READFILE file, line
+    OUTPUT line
+ENDWHILE    
+
+
+Q) take 300 lines input and write them to a file if the file does not exist create it or if it exists overwrite
+
+file <- "Students.txt"
+OPENFILE file FOR WRITE
+FOR i <- 1 TO 300
+    OUTPUT "Enter a line to write to a file: "
+    INPUT line
+    WRITEFILE file, line
+NEXT i    
+CLOSEFILE file
+
+
+// total marks from Marks.txt
+
+
+FUNCTION FileTotal(file : STRING) RETURNS INTEGER
+    DECLARE total, num : INTEGER
+    DECLARE line : STRING
+    total <- 0
+    OPENFILE file FOR READ
+    WHILE NOT EOF(file) DO
+        READFILE file, line
+        num <- STR_TO_NUM(line)
+        total <- total + num 
+    ENDWHILE 
+    CLOSEFILE file
+    RETURN total
+ENDFUNCTION
+
+
+Q)
+DECLARE file, line : STRING
+DECLARE hour : INTEGER
+DECLARE HourCount : ARRAY[0 : 23] OF INTEGER
+file <- "TimeTaken.txt"
+FOR i <- 0 TO 23
+    HourCount[i] = 0
+NEXT i 
+OPENFILE file FOR READ
+WHILE NOT EOF(file) DO
+    READFILE file, line
+    hour <- STR_TO_NUM(LEFT(line, 2))
+    HourCount[hour] <- HourCount[hour] + 1
+ENDWHILE
+CLOSEFILE file
+FOR i <- 0 to 23
+    IF HourCount[i] <> 0
+        THEN
+            OUTPUT "Hour = ", i, " Count = ", HourCount[i]
+    ENDIF
+NEXT i                
+
+
+
+
+
+
+
+
+PROCEDURE CheckAll(nStudents : INTEGER)
+    DECLARE i, count : INTEGER
+    DECLARE file : STRING
+    file <- "GRList.txt"
+    count <- 0
+    OPENFILE file FOR WRITE
+    FOR i <- 1 TO nStudents
+        IF CheckMark(Result[i, 1]) = TRUE
+            THEN
+                WRITEFILE file, Result[i, 2]
+                count <- count + 1
+        ENDIF
+    NEXT i            
+    CLOSEFILE file
+    OUTPUT "Count = ", count
+ENDPROCEDURE
+
+
+
+
+
+
+FUNCTION LogEvents(stdID : STRING) RETURNS INTEGER
+    DECLARE i, count : INTEGER
+    DECLARE id, file : STRING
+    file <- "LogFile.txt"
+    count <- 0
+    OPENFILE file FOR APPEND
+    FOR i <- 1 TO 2000
+        IF LogArray[i] = ""
+          THEN
+            CONTINUE
+        ENDIF 
+        id <- LEFT(LogArray[i], 6)
+        IF id = stdID
+            THEN
+                WRITEFILE file, LogArray[i]
+                count <- count + 1
+        ENDIF        
+    NEXT i
+    CLOSEFILE file
+    RETURN count
+ENDFUNCTION
+
+
+
+
+
+
+
+
+
+
+NULL -> optional
+
+EMPLOYEES
+- EID pk
+- Name
+- Email
+
+DML:
+INSERT INTO EMPLOYEES (EID, Name, Email)
+VALUES (1, 'Saahil', 'abc@gmail.com');
+
+UPDATE EMPLOYEES
+SET EID = 5
+WHERE EID = 1;
+
+DELETE FROM EMPLOYEES; // all data deleted
+DELETE FROM EMPLOYEES
+WHERE EID = 3;
+
+
+DDL:
+CREATE TABLE EMPLOYEES (
+    EID VARCHAR(10),
+    Name VARCHAR NOT NULL,
+    Email VARCHAR UNIQUE,
+    DID VARCHAR(10),
+    PRIMARY KEY (EID),
+    FOREIGN KEY (DID) REFERENCES DEPARTMENTS(DID)
+);
+
+CREATE TABLE DEPARTMENTS (
+    DID VARCHAR(10),
+    DName VARCHAR NOT NULL,
+);
+
+ALTER TABLE EMPLOYEES
+ADD DID VARCHAR(10);
+
+
+SELECT SUM(Salary) AS Total_salary, DID
+FROM EMPLOYEES
+WHERE SALARY >= 10000 AND SALARY <= 20000
+GROUP BY DID
+ORDER BY DID ASC;
+
+
+
+SELECT EMPLOYEES.Name, EMPLOYEES.EID
+FROM EMPLOYEES;
+
+
+SELECT E.Name, E.EID
+FROM EMPLOYEES E;
+
+
+Inner Join:
+- common data in both tables
+
+EMPLOYEES: EID pk, Name, DID fk
+
+
+SELECT E.Name, D.Name
+FROM EMPLOYEES E
+INNER JOIN DEPARTMENTS D
+ON E.DID = D.DID;
+

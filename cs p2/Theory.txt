@@ -1,0 +1,8 @@
+Abstraction - hiding of complex and unnecessary details 
+
+Decomposition - breaking down problems into subproblems
+   problem
+   |   |  |
+   sp1 sp2 sp3
+
+   

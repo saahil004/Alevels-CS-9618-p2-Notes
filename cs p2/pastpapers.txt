@@ -1,0 +1,49 @@
+DECLARE loyalty : ARRAY[1 : 1000, 0 : 1] OF INTEGER
+
+S25 p22
+
+// loyalty[500, 0] --- customer no 500 ID 10500 
+// loyalty[500, 1] --- customer no 500 ID 10500 loyalty pts
+
+
+we have only 500 customers 
+// loyalty[501, 0] = 99999
+
+a)
+FUNCTION FindCustomer(cusID : INTEGER) RETURN INTEGER
+    DECLARE i : INTEGER
+    FOR i <- 1 TO 1000 
+        IF loyalty[i, 0] = cusID
+            THEN
+              RETURN loyalty[i, 1]
+        ENDIF      
+    NEXT
+    RETURN -1
+ENDFUNCTION    
+
+
+b)
+PROCEDURE PointsReport
+    DECLARE total, i, count : INTEGER
+    DECLARE avg : REAL
+    total <- 0
+    count <- 0
+    FOR i <- 1 TO 1000
+        IF loyalty[i, 0] <> 99999
+          THEN
+           IF loyalty[i, 1] >= 11
+            THEN
+                OUTPUT "Customer ID = ", loyalty[i, 0]
+           ENDIF
+           total <- total + loyalty[i, 1]
+           count <- count + 1
+    NEXT
+    avg <- total / count
+    OUTPUT "Average of all customers: ", avg
+ENDPROCEDURE
+
+
+
+
+
+

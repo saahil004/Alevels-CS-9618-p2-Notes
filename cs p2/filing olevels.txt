@@ -1,0 +1,28 @@
+Filing:
+- to store data permanently
+
+Filing modes: 
+1) READ
+2) WRITE
+
+
+- reading one line of a file
+file <- "Students.txt"
+OPENFILE "Students.txt" FOR READ
+READFILE file, line // reads only one line
+CLOSEFILE file
+OUTPUT line
+
+- writing one line of a file
+OUTPUT "Enter a line to write in file: "
+INPUT line
+file <- "Students.txt"
+OPENFILE "Students.txt" FOR READ
+WRITEFILE file, line // reads only one line
+CLOSEFILE file
+
+
+
+
+
+
